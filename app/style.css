@@ -1,0 +1,261 @@
+/* NusaData — a census-yearbook look: deep jade ink, pale paper, serif numerals.
+   One bold element (the dark hero band with the headline figures); everything
+   else quiet, with rules and whitespace doing the work. */
+
+:root {
+  --ink: #122019;
+  --paper: #f3f5f0;
+  --card: #ffffff;
+  --jade: #0e6b5c;
+  --jade-deep: #0a3f38;
+  --amber: #d9a441;
+  --red: #b3402e;
+  --slate: #5a6b66;
+  --line: #d8ded6;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--jade); }
+a:hover { color: var(--jade-deep); }
+
+/* Header */
+.sitehead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 20px 12px;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+.brand span { color: var(--jade); }
+.sitehead nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sitehead nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.sitehead nav a:hover { background: #e4e9e1; }
+.sitehead nav a[aria-current="page"] {
+  background: var(--jade);
+  color: #fff;
+}
+
+/* Main */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+main > h1, .hero h1 {
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1.12;
+  margin: 18px 0 8px;
+}
+.lede {
+  font-size: 18px;
+  color: #2c3a35;
+  max-width: 72ch;
+  margin: 0 0 24px;
+}
+
+/* Hero band: the one bold element */
+.hero {
+  background: var(--jade-deep);
+  color: #eef4ef;
+  border-radius: 10px;
+  padding: 34px 30px 30px;
+  margin: 10px 0 22px;
+}
+.hero-kicker {
+  margin: 0 0 10px;
+  color: var(--amber);
+  font-size: 15px;
+}
+.hero h1 { color: #fff; margin: 0 0 10px; }
+.hero-sub {
+  margin: 0;
+  max-width: 68ch;
+  color: #cfe0d8;
+  font-size: 17px;
+}
+
+/* KPI cards */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 0 22px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px 14px;
+}
+.kpi-label { margin: 0 0 4px; color: var(--slate); font-size: 14px; }
+.kpi-value {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0 0 4px;
+  color: var(--jade-deep);
+}
+.kpi-delta { margin: 0; color: var(--jade); font-weight: 600; font-size: 14px; }
+.kpi-note { margin: 2px 0 0; color: var(--slate); font-size: 13px; }
+
+/* Cards and two-column grid */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin: 0 0 22px;
+}
+.card h2 {
+  font-family: var(--serif);
+  font-size: 23px;
+  margin: 0 0 4px;
+}
+.card-sub { margin: 0 0 12px; color: var(--slate); }
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.grid2 .card { margin-bottom: 18px; }
+
+/* Update strip */
+.update {
+  border-left: 5px solid var(--amber);
+  background: #fbf6e8;
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 0 0 22px;
+}
+.update h2 { font-family: var(--serif); font-size: 21px; margin: 0 0 4px; }
+.update p { margin: 0 0 8px; }
+.update ul { margin: 0; padding-left: 20px; }
+.update li { margin: 2px 0; }
+
+/* Sources and notes */
+.src { color: var(--slate); font-size: 13px; margin: 10px 0 0; }
+.notes { margin: 0; padding-left: 20px; }
+.notes li { margin: 6px 0; }
+.explore { margin: 0; padding-left: 20px; }
+.explore li { margin: 6px 0; }
+
+/* Facts list */
+.facts { margin: 0 0 12px; }
+.facts dt {
+  float: left;
+  clear: left;
+  width: 46%;
+  color: var(--slate);
+  padding: 6px 0;
+}
+.facts dd {
+  margin: 0 0 0 48%;
+  padding: 6px 0;
+  font-weight: 600;
+}
+.sources dt { font-weight: 600; margin: 14px 0 2px; }
+.sources dd { margin: 0 0 4px; color: #2c3a35; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+thead th { color: var(--slate); font-weight: 600; }
+#prov-table th[data-sort] { cursor: pointer; }
+#prov-table th[data-sort]:hover { color: var(--jade); }
+#trend-table td.hot, #trend-table th.hot { background: #fdf3d7; }
+.filter input {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-left: 6px;
+}
+.yearpicker { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+.yearpicker button {
+  font: inherit;
+  padding: 7px 16px;
+  border: 1px solid var(--jade);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--jade);
+  cursor: pointer;
+}
+.yearpicker button[aria-pressed="true"] { background: var(--jade); color: #fff; }
+
+/* Charts */
+svg { width: 100%; height: auto; display: block; }
+svg .grid { stroke: #e3e8e1; stroke-width: 1; }
+svg .axis { font-size: 12px; fill: var(--slate); font-family: var(--sans); }
+svg .val { font-size: 13px; font-weight: 700; fill: var(--ink); font-family: var(--sans); }
+svg .barlabel { font-size: 13px; fill: var(--ink); font-family: var(--sans); }
+
+/* Footer */
+footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 36px;
+  color: var(--slate);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+footer p { margin: 12px 0 0; }
+
+/* Phone */
+@media (max-width: 720px) {
+  .sitehead { padding: 14px 16px 8px; }
+  .brand { font-size: 26px; }
+  main { padding: 4px 16px 28px; }
+  main > h1, .hero h1 { font-size: 30px; }
+  .hero { padding: 24px 20px; }
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-value { font-size: 26px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .facts dt { float: none; width: auto; padding-bottom: 0; }
+  .facts dd { margin: 0 0 6px; }
+  .card { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
